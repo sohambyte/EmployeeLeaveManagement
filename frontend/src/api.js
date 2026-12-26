@@ -38,7 +38,12 @@ export const triggerSessionExpired = () => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401 && !error.config?.url?.includes('/api/auth/')) {
+    if (
+      error.response &&
+      error.response.status === 401 &&
+      !error.config?.url?.includes('/api/auth/') &&
+      !error.config?.url?.includes('/actuator/health')
+    ) {
       triggerSessionExpired();
     }
     return Promise.reject(error);

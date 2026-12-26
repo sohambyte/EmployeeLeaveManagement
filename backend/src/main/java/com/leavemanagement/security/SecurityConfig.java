@@ -47,6 +47,9 @@ public class SecurityConfig {
                         // Allow preflight requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
+                        // Public health check endpoint
+                        .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
+
                         // Public auth endpoints
                         .requestMatchers("/api/auth/**").permitAll()
 

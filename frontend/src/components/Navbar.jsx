@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import BackendHealthStatus from './BackendHealthStatus';
 
-function Navbar() {
+function Navbar({ healthStatus = 'loading' }) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -159,8 +160,9 @@ function Navbar() {
             </ul>
           )}
 
-          {/* User Info + Logout */}
+          {/* Health Status + User Info + Logout */}
           <div className="d-flex align-items-center gap-3 ms-auto mt-3 mt-lg-0 py-1 flex-wrap justify-content-end">
+            <BackendHealthStatus status={healthStatus} />
 
             {user && (
               <div className="text-end d-none d-md-block me-1">
